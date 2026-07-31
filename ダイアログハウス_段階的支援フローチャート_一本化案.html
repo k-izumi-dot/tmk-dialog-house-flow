@@ -172,6 +172,34 @@
       border-radius: 999px; color: #fff; font-weight: 800; font-size: 0.85rem;
       background: var(--accent);
     }
+    a.lvl-link {
+      text-decoration: none;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(46, 134, 171, .55);
+      transform: translateZ(0);
+      transition: box-shadow .15s ease, transform .15s ease;
+    }
+    a.lvl-link:hover, a.lvl-link:focus-visible {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 5px rgba(46, 134, 171, .85);
+      transform: scale(1.06);
+    }
+    a.step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 1.7em; padding: 0 6px; margin-right: 2px;
+      border-radius: 999px; color: #fff; font-weight: 800; font-size: 0.9em;
+      background: var(--accent, #2E86AB);
+      text-decoration: none;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(46, 134, 171, .5);
+      vertical-align: baseline;
+    }
+    a.step-num:hover, a.step-num:focus-visible {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(46, 134, 171, .85);
+    }
+    .gate h3 a.step-num {
+      font-size: 1em;
+      min-width: 1.9em;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
     .tag {
       font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
       background: #f1f5f7; color: var(--muted); border: 1px solid var(--line);
@@ -535,7 +563,7 @@
         <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">①</span><span class="tag">気づき・情報</span></div>
+        <div class="badge-row"><a class="lvl lvl-link" href="ダイアログハウス_段階的支援フロー_解説.html#s12" title="解説へ：①気づき〜②類型">①</a><span class="tag">気づき・情報</span></div>
         <h2>気づいた人が情報を上げる</h2>
         <ul class="detail">
           <li>担当：気づいた人（HM／担任／メンター／保護者連絡の受信者など）</li>
@@ -558,7 +586,7 @@
         <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">②</span><span class="tag">入口の類型（複数可）</span></div>
+        <div class="badge-row"><a class="lvl lvl-link" href="ダイアログハウス_段階的支援フロー_解説.html#s12" title="解説へ：①気づき〜②類型">②</a><span class="tag">入口の類型（複数可）</span></div>
         <h2>事案タイプの一次整理</h2>
         <p class="detail">担当：担任・メンター＋HM（一次整理）。必要に応じ寮担当（教頭）が確認。</p>
         <table class="dense">
@@ -597,7 +625,7 @@
         <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
       </div>
       <div class="diamond" aria-hidden="true"></div>
-      <h3>③ 緊急・重大事案か？ <a class="art s6" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-6" title="条文本文へ">§6</a></h3>
+      <h3><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#s3" title="解説へ：③§6と急速ルート">③</a> 緊急・重大事案か？ <a class="art s6" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-6" title="条文本文へ">§6</a></h3>
       <p>判定の担当＝寮担当（教頭）</p>
     </div>
 
@@ -639,7 +667,7 @@
         <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
       </div>
       <div class="diamond" aria-hidden="true"></div>
-      <h3>④ 特別支援・医療福祉が主？</h3>
+      <h3><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#s45" title="解説へ：④特別支援と⑤スキップ">④</a> 特別支援・医療福祉が主？</h3>
       <p>判定の担当＝運営部</p>
     </div>
 
@@ -657,7 +685,7 @@
               <div class="person"><img src="avatars/avatar_shien.png" alt="" /><div class="role">生徒支援</div></div>
             </div>
             <div class="body">
-              <div class="badge-row"><span class="lvl">④′</span><span class="tag">ケース会議（並行）</span></div>
+              <div class="badge-row"><a class="lvl lvl-link" href="ダイアログハウス_段階的支援フロー_解説.html#s45" title="解説へ：④特別支援と⑤スキップ">④′</a><span class="tag">ケース会議（並行）</span></div>
               <h2>特別支援が主の場合</h2>
               <ul class="detail">
                 <li>方針決定・依頼：運営部</li>
@@ -688,7 +716,7 @@
         <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
       </div>
       <div class="diamond" aria-hidden="true"></div>
-      <h3>⑤ L1/L2を飛ばし L3 または L4 から入るか？</h3>
+      <h3><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#s45" title="解説へ：④特別支援と⑤スキップ">⑤</a> L1/L2を飛ばし L3 または L4 から入るか？</h3>
       <p>判定の担当＝運営部（三者・運営で判断材料を共有）</p>
     </div>
     <div class="chips" style="justify-content:center;margin-top:10px">
@@ -706,7 +734,7 @@
         <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">L1</span><span class="tag">⑥ 気づき・声かけ</span></div>
+        <div class="badge-row"><span class="lvl">L1</span><span class="tag"><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#sl" title="解説へ：L1〜L4">⑥</a> 気づき・声かけ</span></div>
         <h2>短い声かけで自己修正を促す</h2>
         <ul class="detail">
           <li>担当（登校案件A）：担任・メンターが主／HMが生活面で支援</li>
@@ -734,7 +762,7 @@
         <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">L2</span><span class="tag">⑦ 対話・事実確認</span></div>
+        <div class="badge-row"><span class="lvl">L2</span><span class="tag"><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#sl" title="解説へ：L1〜L4">⑦</a> 対話・事実確認</span></div>
         <h2>学校×寮で「今はL2」と認識を合わせる</h2>
         <ul class="detail">
           <li>担当：担任・メンター＋HM（必須のペア）</li>
@@ -768,7 +796,7 @@
         <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">L3</span><span class="tag">⑧ 改善合意（I do.）</span></div>
+        <div class="badge-row"><span class="lvl">L3</span><span class="tag"><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#sl" title="解説へ：L1〜L4">⑧</a> 改善合意（I do.）</span></div>
         <h2>本人が主語の計画を書面で合意する</h2>
         <ul class="detail">
           <li>方針確認：運営部／運営会議</li>
@@ -799,7 +827,7 @@
         <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">L4</span><span class="tag">⑨ 集中支援期間</span></div>
+        <div class="badge-row"><span class="lvl">L4</span><span class="tag"><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#sl" title="解説へ：L1〜L4">⑨</a> 集中支援期間</span></div>
         <h2>チェック頻度を上げ、中間振り返りを行う</h2>
         <ul class="detail">
           <li>日常確認：HM</li>
@@ -829,7 +857,7 @@
         <div class="person"><img src="avatars/avatar_kocho.png" alt="" /><div class="role">校長</div></div>
       </div>
       <div class="body">
-        <div class="badge-row"><span class="lvl">L5</span><span class="tag">⑩ 退寮検討会議</span><span class="tag">⑪ L6 決定</span></div>
+        <div class="badge-row"><span class="lvl">L5</span><span class="tag"><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#s56" title="解説へ：L5・L6と見守り・記録">⑩</a> 退寮検討会議</span><span class="tag"><a class="step-num" href="ダイアログハウス_段階的支援フロー_解説.html#s56" title="解説へ：L5・L6と見守り・記録">⑪</a> L6 決定</span></div>
         <h2>多職種で継続可否を検討し、最終決定へ</h2>
         <ul class="detail">
           <li>招集・司会：生徒指導部長 または 教頭</li>
