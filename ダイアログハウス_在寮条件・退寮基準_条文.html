@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ダイアログハウス｜在寮条件・退寮基準（条文参照）</title>
+  <style>
+    :root {
+      --bg: #eef3f5;
+      --ink: #1a2b33;
+      --card: #fff;
+      --muted: #5c6f78;
+      --line: #cfd9de;
+      --principle: #1F4E5F;
+      --emergency: #C0392B;
+      --accent: #2E86AB;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(ellipse at top, #d9e8ee 0%, transparent 50%), var(--bg);
+      line-height: 1.55;
+    }
+    header, main, footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header { padding-top: 28px; padding-bottom: 8px; }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--principle); }
+    header p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: 12px 0 8px;
+    }
+    .nav a {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--principle);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .nav a.s6 { color: var(--emergency); border-color: #f5b7b1; }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0 24px;
+      font-size: 0.86rem;
+    }
+    .toc h2 { margin: 0 0 8px; font-size: 0.95rem; color: var(--principle); }
+    .toc ul { margin: 0; padding-left: 1.2em; }
+    .toc a { color: var(--accent); font-weight: 600; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      margin-bottom: 16px;
+      scroll-margin-top: 16px;
+    }
+    section h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--principle);
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .article {
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-left: 4px solid var(--accent);
+      background: #f7fafb;
+      border-radius: 0 8px 8px 0;
+      scroll-margin-top: 18px;
+    }
+    .article:target {
+      background: #fff6d6;
+      border-left-color: #d4a017;
+      box-shadow: 0 0 0 2px rgba(212,160,23,.35);
+    }
+    .article h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+    .article h3 .code {
+      display: inline-block;
+      background: var(--principle);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      margin-right: 6px;
+    }
+    .article.s6 { border-left-color: var(--emergency); background: #fdf2f1; }
+    .article.s6 h3 .code { background: var(--emergency); }
+    .article ol, .article ul { margin: 6px 0 0; padding-left: 1.3em; }
+    .article li { margin: 3px 0; }
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .jump {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--emergency);
+    }
+    footer {
+      padding: 20px 20px 40px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>在寮条件・退寮基準｜条文参照</h1>
+    <p>フローチャートの「主な条文」からジャンプする参照ページ（雛形草案0.1）。確定前の運用案。</p>
+    <div class="nav">
+      <a href="ダイアログハウス_段階的支援フローチャート_一本化案.html">← フローチャートへ戻る</a>
+      <a class="s6" href="ダイアログハウス_段階的支援フローチャート_一本化案.html#gate-s6">§6 判定ゲートへ（フロー）</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="toc">
+      <h2>目次（フローで参照される条文）</h2>
+      <ul>
+        <li><a href="#art-3-2">3-2</a> 共同生活の最低ライン</li>
+        <li><a href="#art-3-4">3-4</a> 運営上の前提</li>
+        <li><a href="#art-5-a-1">5-A-1</a>／<a href="#art-5-a-2">5-A-2</a>／<a href="#art-5-a-3">5-A-3</a>／<a href="#art-5-a-4">5-A-4</a></li>
+        <li><a href="#art-5-b">5-B</a>／<a href="#art-5-b-3">5-B-3</a></li>
+        <li><a href="#art-5-c">5-C</a>／<a href="#art-5-c-3">5-C-3</a></li>
+        <li><a href="#art-5-d-1">5-D-1</a>／<a href="#art-5-d-2">5-D-2</a></li>
+        <li><a href="#art-6">§6</a> 即時または急速な退寮検討（重大事案）</li>
+      </ul>
+    </div>
+
+    <section id="ch-3">
+      <h2>3. 在寮の最低条件（入寮・継続の合意）</h2>
+      <p class="note">いずれも「完璧な遵守」ではなく、対話と改善の意思があることを含む。</p>
+
+      <div class="article" id="art-3-2">
+        <h3><span class="code">3-2</span>共同生活の最低ライン</h3>
+        <ol>
+          <li>門限・消灯・点呼・外出届など、共同生活の基幹ルールを守る</li>
+          <li>共用部・居室の清潔と設備保全に協力する（破損時は報告する）</li>
+          <li>他者の安眠・学習・生活を著しく妨害しない</li>
+          <li>自活時間を含む日課において、最低限の生活自立（起床、食事、清掃、連絡）に取り組む</li>
+        </ol>
+      </div>
+
+      <div class="article" id="art-3-4">
+        <h3><span class="code">3-4</span>運営上の前提</h3>
+        <ol>
+          <li>健康・生活面で、現体制の寮で安全に預かれない状態が継続しないこと<br/>
+            （医療・福祉・家庭の支援が主となるべき状態は、適切な外部支援・一時退寮を優先する）</li>
+          <li>寮費・必要手続き・緊急連絡先等、運営上不可欠な手続きを滞りなく行うこと</li>
+        </ol>
+        <p class="note">現場の「安全に預かれない」「登校が安定しない」は、主に本条＋5-A-4で位置づける（案）。</p>
+      </div>
+    </section>
+
+    <section id="ch-5">
+      <h2>5. 退寮を検討する基準（雛形）</h2>
+      <p class="note">次のいずれかに該当し、かつ L3〜L4 を経ても改善・協働が困難な場合、退寮を検討する。</p>
+
+      <div class="article" id="art-5-a">
+        <h3><span class="code">5-A</span>共同生活の継続困難</h3>
+      </div>
+
+      <div class="article" id="art-5-a-1">
+        <h3><span class="code">5-A-1</span></h3>
+        <p>基幹ルール（門限・点呼・消灯・外出届等）の重大・反復違反が続き、改善合意後も是正されない</p>
+      </div>
+      <div class="article" id="art-5-a-2">
+        <h3><span class="code">5-A-2</span></h3>
+        <p>他寮生の安眠・学習・生活を反復して著しく妨害し、注意・支援後も改善しない</p>
+      </div>
+      <div class="article" id="art-5-a-3">
+        <h3><span class="code">5-A-3</span></h3>
+        <p>共用設備・居室の故意または重大な過失による破損を繰り返し、報告・弁償・再発防止に応じない</p>
+      </div>
+      <div class="article" id="art-5-a-4">
+        <h3><span class="code">5-A-4</span></h3>
+        <p>自活（起床・衛生・食事・連絡）が著しく困難で、現体制の伴走では安全な生活が維持できない</p>
+      </div>
+
+      <div class="article" id="art-5-b">
+        <h3><span class="code">5-B</span>対話・伴走の決裂</h3>
+        <ol>
+          <li>事実確認・改善対話を正当な理由なく反復して拒否する</li>
+          <li>保護者が連絡・面談・協働を継続的に拒否し、支援体制が組えない</li>
+          <li>虚偽報告を繰り返し、安全確認（所在・健康・外出先等）が取れない → <a href="#art-5-b-3">5-B-3</a></li>
+        </ol>
+      </div>
+      <div class="article" id="art-5-b-3">
+        <h3><span class="code">5-B-3</span></h3>
+        <p>虚偽報告を繰り返し、安全確認（所在・健康・外出先等）が取れない</p>
+      </div>
+
+      <div class="article" id="art-5-c">
+        <h3><span class="code">5-C</span>安全・尊厳の侵害</h3>
+        <ol>
+          <li>暴力、威圧、いじめ、性的迷惑行為など、他者の安全・尊厳を侵害する行為</li>
+          <li>違法行為、危険物の所持・使用、火災・防犯上の重大リスク</li>
+          <li>自傷他害のリスクが高く、寮の人的・設備体制では安全確保できない状態が続く → <a href="#art-5-c-3">5-C-3</a></li>
+        </ol>
+      </div>
+      <div class="article" id="art-5-c-3">
+        <h3><span class="code">5-C-3</span></h3>
+        <p>自傷他害のリスクが高く、寮の人的・設備体制では安全確保できない状態が続く</p>
+      </div>
+
+      <div class="article" id="art-5-d-1">
+        <h3><span class="code">5-D-1</span></h3>
+        <p>医療・福祉・家庭支援が主となるべき状態で、入寮継続が本人の最善利益にならない</p>
+      </div>
+      <div class="article" id="art-5-d-2">
+        <h3><span class="code">5-D-2</span></h3>
+        <p>寮費・手続き・緊急連絡体制など運営上の必須条件が長期間満たされない</p>
+      </div>
+    </section>
+
+    <section id="ch-6">
+      <h2>§6｜即時または急速な退寮検討（重大事案）</h2>
+      <div class="article s6" id="art-6">
+        <h3><span class="code">§6</span>重大事案</h3>
+        <p>次に該当する場合は、段階的対応を省略または短縮し、一時退避・保護者引き取り・関係機関連携を優先する。</p>
+        <ol>
+          <li>他者への暴力・性被害・重大ないじめ</li>
+          <li>生命・身体の急迫した危険（自傷他害を含む）</li>
+          <li>法令違反が疑われる重大事案</li>
+          <li>火災・ガス・防犯等、施設全体の安全を脅かす行為</li>
+          <li>所在不明が続き、安全確認ができない状態</li>
+        </ol>
+        <p class="note">※いじめ等は危機管理マニュアルに依拠し、独断で対処方針を断定しない。</p>
+        <a class="jump" href="ダイアログハウス_段階的支援フローチャート_一本化案.html#gate-s6">→ フローチャートの「③ 緊急判定§6」へジャンプ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    出典：<code>ダイアログハウス_在寮条件・退寮基準_雛形.md</code>（草案0.1）／フロー連携版 0.10
+  </footer>
+</body>
+</html>

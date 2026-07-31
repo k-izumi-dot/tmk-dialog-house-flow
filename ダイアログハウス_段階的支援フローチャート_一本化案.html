@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ダイアログハウス｜段階的支援フローチャート（一本化案）</title>
+  <style>
+    :root {
+      --bg: #eef3f5;
+      --ink: #1a2b33;
+      --card: #fff;
+      --muted: #5c6f78;
+      --line: #cfd9de;
+      --principle: #1F4E5F;
+      --entry: #2E86AB;
+      --types: #5C4B8A;
+      --emergency: #C0392B;
+      --support: #8E44AD;
+      --l1: #27AE60;
+      --l2: #E0B000;
+      --l3: #E67E22;
+      --l4: #16A085;
+      --l56: #E74C3C;
+      --watch: #7F8C8D;
+      --note: #D4A017;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(ellipse at top, #d9e8ee 0%, transparent 50%), var(--bg);
+      line-height: 1.5;
+    }
+    header {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 8px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.4rem; color: var(--principle); }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .subjects {
+      max-width: 920px;
+      margin: 14px auto 8px;
+      padding: 0 20px;
+    }
+    .subjects table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.84rem;
+    }
+    .subjects th, .subjects td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .subjects th {
+      width: 34%;
+      background: var(--principle);
+      color: #fff;
+      font-weight: 600;
+    }
+    .subjects tr:last-child td { border-bottom: none; }
+
+    .legend-colors {
+      max-width: 920px;
+      margin: 12px auto 0;
+      padding: 0 20px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sw {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+    }
+    .sw i {
+      width: 12px; height: 12px; border-radius: 3px; display: inline-block;
+    }
+
+    .flow {
+      max-width: 860px;
+      margin: 0 auto 64px;
+      padding: 8px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .arrow {
+      width: 4px;
+      height: 26px;
+      background: linear-gradient(#9aafb8, #6f8792);
+      border-radius: 2px;
+      position: relative;
+      margin: 4px 0 2px;
+    }
+    .arrow::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #6f8792;
+    }
+    .arrow-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 2px 0;
+      text-align: center;
+    }
+
+    .node {
+      width: 100%;
+      background: var(--card);
+      border-radius: 16px;
+      border: 2px solid var(--accent, var(--line));
+      box-shadow: 0 8px 20px rgba(31,78,95,.07);
+      position: relative;
+      margin-top: 44px;
+    }
+    .avatars {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 2;
+    }
+    .avatars .person { text-align: center; width: 76px; }
+    .avatars img {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px var(--accent, var(--entry));
+      background: #f3f5f6;
+    }
+    .avatars .role {
+      margin-top: 2px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 7px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .body { padding: 42px 18px 16px; }
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px;
+    }
+    .lvl {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 44px; height: 28px; padding: 0 10px;
+      border-radius: 999px; color: #fff; font-weight: 800; font-size: 0.85rem;
+      background: var(--accent);
+    }
+    .tag {
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
+      background: #f1f5f7; color: var(--muted); border: 1px solid var(--line);
+    }
+    h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .detail {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .detail li { margin: 3px 0; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .do, .dont, .box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .do { background: #eaf7ef; border: 1px solid #b7e0c5; }
+    .dont { background: #fdecea; border: 1px solid #f5c6c0; }
+    .box { background: #f7f9fa; border: 1px solid var(--line); }
+    .do strong, .dont strong, .box strong { display: block; margin-bottom: 4px; font-size: 0.75rem; }
+
+    table.dense {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+    table.dense th, table.dense td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.dense th { background: #f3f6f8; }
+    a.art {
+      color: var(--principle);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+    a.art:hover { color: var(--entry); }
+    a.art.s6 { color: var(--emergency); }
+    a.art.s6:hover { color: #922b21; }
+    #gate-s6, #rapid-s6 { scroll-margin-top: 20px; }
+    html { scroll-behavior: smooth; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      border-radius: 10px; padding: 6px 8px; font-size: 0.72rem; font-weight: 700; color: #fff;
+    }
+    .chip.a{background:#2980b9}.chip.b{background:#16a085}.chip.c{background:#8e44ad}
+    .chip.d{background:#d35400}.chip.e{background:#7f8c8d}.chip.f{background:#9b59b6}
+    .chip.g{background:#c0392b}.chip.h{background:#34495e}
+
+    .gate {
+      width: min(100%, 460px);
+      margin-top: 40px;
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      position: relative;
+      text-align: center;
+      padding: 42px 14px 14px;
+      box-shadow: 0 8px 20px rgba(31,78,95,.07);
+    }
+    .gate .diamond {
+      width: 48px; height: 48px; margin: 0 auto 8px;
+      background: var(--accent); transform: rotate(45deg); border-radius: 8px;
+    }
+    .gate h3 { margin: 0 0 4px; font-size: 1rem; }
+    .gate p { margin: 0; color: var(--muted); font-size: 0.8rem; }
+
+    .branch {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      align-items: start;
+    }
+    .branch > div { display: flex; flex-direction: column; align-items: center; }
+
+    .fork {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .fork-stem {
+      width: 4px;
+      height: 18px;
+      background: #6f8792;
+      border-radius: 2px;
+    }
+    .fork-bar {
+      width: min(100%, 640px);
+      height: 4px;
+      background: #6f8792;
+      border-radius: 2px;
+      position: relative;
+    }
+    .fork-arms {
+      width: min(100%, 640px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .fork-arm {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .fork-arm .arrow {
+      background: linear-gradient(#9aafb8, #6f8792);
+    }
+    .fork-arm.yes .arrow-label { color: var(--support); }
+    .fork-arm.yes .arrow { background: linear-gradient(#c39bd3, var(--support)); }
+    .fork-arm.yes .arrow::after { border-top-color: var(--support); }
+    .fork-arm.no .arrow-label { color: var(--l1); }
+    .fork-arm.no .arrow { background: linear-gradient(#82e0aa, var(--l1)); }
+    .fork-arm.no .arrow::after { border-top-color: var(--l1); }
+    .dest-card {
+      width: 100%;
+      background: #fff;
+      border: 2px solid var(--accent, var(--line));
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(31,78,95,.06);
+      font-size: 0.84rem;
+    }
+    .dest-card strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+    .dest-card .sub { color: var(--muted); font-size: 0.78rem; }
+    .merge-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+    }
+    .watch-merge {
+      width: 100%;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .watch-inbounds {
+      width: min(100%, 640px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .watch-in {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .watch-in .arrow-label { margin-bottom: 2px; }
+    .watch-in .arrow { height: 28px; }
+    .watch-in.l1 .arrow-label { color: var(--l1); }
+    .watch-in.l1 .arrow { background: linear-gradient(#82e0aa, var(--l1)); }
+    .watch-in.l1 .arrow::after { border-top-color: var(--l1); }
+    .watch-in.l2 .arrow-label { color: #b7950b; }
+    .watch-in.l2 .arrow { background: linear-gradient(#f7dc6f, var(--l2)); }
+    .watch-in.l2 .arrow::after { border-top-color: var(--l2); }
+    .watch-in.l4 .arrow-label { color: var(--l4); }
+    .watch-in.l4 .arrow { background: linear-gradient(#76d7c4, var(--l4)); }
+    .watch-in.l4 .arrow::after { border-top-color: var(--l4); }
+    .watch-merge-bar {
+      width: min(100%, 640px);
+      height: 4px;
+      background: var(--watch);
+      border-radius: 2px;
+      margin: 2px 0 0;
+    }
+    .watch-merge > .fork-stem {
+      background: var(--watch);
+      height: 16px;
+    }
+    .timing-callout {
+      width: min(100%, 640px);
+      margin: 18px auto 10px;
+      padding: 14px 16px;
+      text-align: center;
+      background: #fff3e0;
+      border: 2.5px solid #e67e22;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(230, 126, 34, .18);
+      color: #6e2c00;
+    }
+    .timing-callout .eyebrow {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #e67e22;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .timing-callout strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .timing-callout p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .record-crosscut {
+      width: 100%;
+      margin-top: 22px;
+      border-style: dashed;
+    }
+    .record-crosscut .badge-row .lvl {
+      background: var(--entry);
+    }
+
+    .note {
+      width: 100%;
+      margin-top: 10px;
+      background: #fff8e1;
+      border: 1.5px dashed var(--note);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #5a4a12;
+    }
+    .note::before { content: "注記："; font-weight: 700; }
+
+    .principle {
+      --accent: var(--principle);
+      background: linear-gradient(180deg, #1F4E5F, #163944);
+      color: #fff;
+      margin-top: 18px;
+      border-color: var(--principle);
+    }
+    .principle .body { padding-top: 18px; }
+    .principle h2, .principle .detail { color: #fff; }
+    .principle .tag { background: rgba(255,255,255,.14); color: #eaf3f6; border-color: transparent; }
+
+    .n-entry { --accent: var(--entry); }
+    .n-types { --accent: var(--types); }
+    .n-emergency { --accent: var(--emergency); }
+    .n-support { --accent: var(--support); }
+    .n-l1 { --accent: var(--l1); }
+    .n-l2 { --accent: var(--l2); }
+    .n-l3 { --accent: var(--l3); }
+    .n-l4 { --accent: var(--l4); }
+    .n-l56 { --accent: var(--l56); }
+    .n-watch { --accent: var(--watch); }
+
+    .outcomes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .outcome {
+      border-radius: 12px;
+      padding: 12px 8px;
+      color: #fff;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .outcome img {
+      width: 46px; height: 46px; border-radius: 50%;
+      object-fit: cover; border: 2px solid #fff; margin-bottom: 6px;
+    }
+    .o1 { background: var(--l4); }
+    .o2 { background: #a04000; }
+    .o3 { background: var(--l56); }
+
+    footer {
+      max-width: 920px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 720px) {
+      .branch, .split, .outcomes, .fork-arms, .watch-inbounds { grid-template-columns: 1fr; }
+      .fork-bar, .watch-merge-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ダイアログハウス｜段階的支援フローチャート（一本化案）</h1>
+    <p>版 0.11 ／ アバター：体・顔オレンジ＋見分けパーツを色分け ／ 条文リンク（§6はフロー内ジャンプ） ／ 確定前の運用案 ／ 事案 e2ded46d</p>
+    <p style="margin-top:6px"><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html">条文参照ページを開く</a></p>
+  </header>
+
+  <section class="subjects" aria-label="担当（主語）の早見">
+    <table>
+      <tr><th>判断・段階</th><td>担当（主語）</td></tr>
+      <tr><th>③ 緊急判定§6・急速ルート</th><td>寮担当（教頭）</td></tr>
+      <tr><th>④⑤ 特別支援／スキップ／L3移行・L4延長の確定</th><td>運営部</td></tr>
+      <tr><th>L1</th><td>登校案件＝担任・メンターが主／寮内案件＝HMが主</td></tr>
+      <tr><th>L2</th><td>担任・メンター＋HM（必須ペア）。保護者連絡は案件種別で分担</td></tr>
+      <tr><th>L3 面談・合意書</th><td>担任・メンターが基本（場合により教頭・副校長）</td></tr>
+      <tr><th>L5 招集・司会</th><td>生徒指導部長 または 教頭</td></tr>
+      <tr><th>L6 最終決定</th><td>校長</td></tr>
+    </table>
+  </section>
+
+  <div class="legend-colors" aria-label="系統色">
+    <span class="sw"><i style="background:var(--principle)"></i>意義</span>
+    <span class="sw"><i style="background:var(--entry)"></i>開始・完了</span>
+    <span class="sw"><i style="background:var(--types)"></i>類型</span>
+    <span class="sw"><i style="background:var(--emergency)"></i>緊急</span>
+    <span class="sw"><i style="background:var(--support)"></i>特別支援</span>
+    <span class="sw"><i style="background:var(--l1)"></i>L1</span>
+    <span class="sw"><i style="background:var(--l2)"></i>L2</span>
+    <span class="sw"><i style="background:var(--l3)"></i>L3</span>
+    <span class="sw"><i style="background:var(--l4)"></i>L4</span>
+    <span class="sw"><i style="background:var(--l56)"></i>L5・L6</span>
+  </div>
+
+  <div class="flow">
+
+    <article class="node principle">
+      <div class="body">
+        <div class="badge-row"><span class="tag">スタート前に共有</span></div>
+        <h2>このフローの意義</h2>
+        <ul class="detail">
+          <li>罰則の階段ではない。I do. としての伴走の共通言語</li>
+          <li>声かけは「退寮になるから」ではなく「一緒に次の一手を考えよう」</li>
+          <li>HM＝家側の支援者（追い出し役にしない）／判定基準・現実の範囲は主に学校側</li>
+          <li>数値閾値は運用で確定（下記は初版目安）／各段階で台帳・記録を残す</li>
+          <li>生活習慣も医療・特性も<strong>同一軸</strong>。必要なら段階スキップ可。入寮前に本フロー要約を説明</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="arrow"></div>
+
+    <article class="node n-entry">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任等</div></div>
+        <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">①</span><span class="tag">気づき・情報</span></div>
+        <h2>気づいた人が情報を上げる</h2>
+        <ul class="detail">
+          <li>担当：気づいた人（HM／担任／メンター／保護者連絡の受信者など）</li>
+          <li>必須：当日中に学校↔寮へ共有</li>
+          <li>共有の受け手：担任・メンター および HM（両方）</li>
+        </ul>
+        <div class="split">
+          <div class="do"><strong>すること</strong>当日中に双方へ共有し、簡易メモを残す</div>
+          <div class="dont"><strong>しないこと</strong>一人で抱え込む／口頭だけで済ませる</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="arrow"></div>
+
+    <article class="node n-types">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任</div></div>
+        <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+        <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">②</span><span class="tag">入口の類型（複数可）</span></div>
+        <h2>事案タイプの一次整理</h2>
+        <p class="detail">担当：担任・メンター＋HM（一次整理）。必要に応じ寮担当（教頭）が確認。</p>
+        <table class="dense">
+          <tr><th>コード</th><th>類型</th><th>典型例</th><th>主な条文</th></tr>
+          <tr><td>A</td><td>登校・日中移行困難</td><td>朝・目安10時・学校側へ移れない。日中の安否・生活が担保しづらい</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-3-4">3-4</a>／<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-4">5-A-4</a></td></tr>
+          <tr><td>B</td><td>生活リズム・自活</td><td>起床・衛生・食事・連絡の著しい困難。概日リズムの乱れ</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-3-2">3-2</a>／<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-4">5-A-4</a></td></tr>
+          <tr><td>C</td><td>基幹ルール</td><td>門限・点呼・消灯・外出届の重大・反復違反。所在確認不可</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-1">5-A-1</a>／<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-b-3">5-B-3</a></td></tr>
+          <tr><td>D</td><td>共同生活妨害</td><td>安眠・学習・生活の著しい反復妨害。設備の故意・重大破損</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-2">5-A-2</a>, <a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-3">5-A-3</a></td></tr>
+          <tr><td>E</td><td>対話・伴走の決裂</td><td>事実確認・改善対話の反復拒否。保護者の連絡遮断</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-b">5-B</a></td></tr>
+          <tr><td>F</td><td>精神衛生・医療福祉主</td><td>抑うつ傾向、希死念慮、服薬・受診が必要な状態</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-c-3">5-C-3</a>／<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-d-1">5-D-1</a></td></tr>
+          <tr><td>G</td><td>安全・尊厳の侵害</td><td>暴力・威圧・いじめ・性的迷惑・危険物・法令違反疑い</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-c">5-C</a>／<a class="art s6" href="#gate-s6">§6</a></td></tr>
+          <tr><td>H</td><td>運営前提</td><td>寮費・手続き・緊急連絡体制の長期不履行</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-d-2">5-D-2</a></td></tr>
+        </table>
+        <div class="chips" aria-hidden="true">
+          <span class="chip a">A</span><span class="chip b">B</span><span class="chip c">C</span><span class="chip d">D</span>
+          <span class="chip e">E</span><span class="chip f">F</span><span class="chip g">G</span><span class="chip h">H</span>
+        </div>
+        <h2 style="margin-top:14px;font-size:0.95rem">条項対応（現場の言い方 → 条文）</h2>
+        <table class="dense">
+          <tr><th>現場の言い方</th><th>当てはめる条項</th><th>即時退寮か</th></tr>
+          <tr><td>登校が安定しない／朝出られない</td><td>A → <a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-3-4">3-4</a>＋<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-4">5-A-4</a></td><td>原則いいえ（段階を踏む）</td></tr>
+          <tr><td>他者加害はないが預かれない</td><td><a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-3-4">3-4</a>「安全に預かれない」＝日中の安全義務を果たせない状態の継続</td><td>原則いいえ</td></tr>
+          <tr><td>精神面・医療が主</td><td>F → <a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-d-1">5-D-1</a>＋必要なら<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-c-3">5-C-3</a>。ケース会議並行</td><td>1回で退寮にしない</td></tr>
+          <tr><td>希死念慮の表明</td><td>F／<a class="art s6" href="#gate-s6">§6</a>（急迫なら急速ルート）。医療・保護者連携優先</td><td>寮単独で抱え込まない</td></tr>
+          <tr><td>門限・所在不明</td><td>C → <a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-1">5-A-1</a>／<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-b-3">5-B-3</a>。急迫なら<a class="art s6" href="#gate-s6">§6</a></td><td>状況による</td></tr>
+          <tr><td>暴力・性被害・施設重大危険</td><td>G → <a class="art s6" href="#gate-s6">§6</a> 急速ルート</td><td>段階短縮可</td></tr>
+        </table>
+      </div>
+    </article>
+
+    <div class="arrow"></div>
+    <div class="arrow-label">判定ゲート</div>
+
+    <div class="gate n-emergency" id="gate-s6" style="--accent:var(--emergency)">
+      <div class="avatars" style="top:-36px">
+        <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
+      </div>
+      <div class="diamond" aria-hidden="true"></div>
+      <h3>③ 緊急・重大事案か？ <a class="art s6" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-6" title="条文本文へ">§6</a></h3>
+      <p>判定の担当＝寮担当（教頭）</p>
+    </div>
+
+    <div class="branch">
+      <div>
+        <div class="arrow-label" style="color:var(--emergency)">はい → 急速ルート</div>
+        <div class="arrow" style="background:linear-gradient(#e57373,#C0392B)"></div>
+        <article class="node n-emergency" id="rapid-s6" style="width:100%">
+          <div class="avatars">
+            <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
+          </div>
+          <div class="body">
+            <div class="badge-row"><span class="lvl">⚡</span><span class="tag">急速ルート</span></div>
+            <h2>L1〜L3を省略・短縮可</h2>
+            <ul class="detail">
+              <li>担当：寮担当（教頭）が急速ルートへ載せる。教頭が指示し、関係職員が保護・連絡を実施</li>
+              <li>該当例：暴力・性被害・重大ないじめ／生命身体の急迫危険（自傷他害）／法令違反疑い／火災・ガス・防犯等施設全体の危険／所在不明で安全確認不可</li>
+              <li>すぐ：保護・関係機関・保護者引き取り</li>
+              <li>並行：L5へ。いじめ等は危機管理マニュアルに依拠（独断で方針を断定しない）</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div>
+        <div class="arrow-label">いいえ → 通常ルート</div>
+        <div class="arrow"></div>
+        <div class="dest-card" style="--accent:var(--support);border-color:var(--support)">
+          <strong>通常ルートへ</strong>
+          <div class="sub">下の④へ進む</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"></div>
+    <div class="arrow-label">通常ルート</div>
+
+    <div class="gate n-support" style="--accent:var(--support)">
+      <div class="avatars" style="top:-36px">
+        <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
+      </div>
+      <div class="diamond" aria-hidden="true"></div>
+      <h3>④ 特別支援・医療福祉が主？</h3>
+      <p>判定の担当＝運営部</p>
+    </div>
+
+    <div class="fork" aria-label="④の分岐">
+      <div class="fork-stem"></div>
+      <div class="fork-bar"></div>
+      <div class="fork-arms">
+        <div class="fork-arm yes">
+          <div class="fork-stem"></div>
+          <div class="arrow-label">はい・疑い</div>
+          <div class="arrow"></div>
+          <article class="node n-support" style="width:100%;margin-top:36px">
+            <div class="avatars">
+              <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
+              <div class="person"><img src="avatars/avatar_shien.png" alt="" /><div class="role">生徒支援</div></div>
+            </div>
+            <div class="body">
+              <div class="badge-row"><span class="lvl">④′</span><span class="tag">ケース会議（並行）</span></div>
+              <h2>特別支援が主の場合</h2>
+              <ul class="detail">
+                <li>方針決定・依頼：運営部</li>
+                <li>実施：生徒支援部・養護・SC等がケース会議</li>
+                <li><strong>別フローは作らない</strong>。同じ L 軸で進める</li>
+              </ul>
+              <div class="box" style="margin-top:8px"><strong>次へ</strong>下の⑤（スキップ判定）へ合流</div>
+            </div>
+          </article>
+        </div>
+        <div class="fork-arm no">
+          <div class="fork-stem"></div>
+          <div class="arrow-label">いいえ・生活習慣中心</div>
+          <div class="arrow"></div>
+          <div class="dest-card" style="--accent:var(--l1);border-color:var(--l1);margin-top:36px">
+            <strong>通常の段階進行へ</strong>
+            <div class="sub">下の⑤へ → 原則は <b>L1</b> から<br/>（⑤でスキップが選ばれれば L3／L4）</div>
+          </div>
+        </div>
+      </div>
+      <div class="merge-note">↓ 両ルートとも⑤へ合流 ↓</div>
+    </div>
+
+    <div class="arrow"></div>
+
+    <div class="gate n-support" style="--accent:var(--support)">
+      <div class="avatars" style="top:-36px">
+        <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
+      </div>
+      <div class="diamond" aria-hidden="true"></div>
+      <h3>⑤ L1/L2を飛ばし L3 または L4 から入るか？</h3>
+      <p>判定の担当＝運営部（三者・運営で判断材料を共有）</p>
+    </div>
+    <div class="chips" style="justify-content:center;margin-top:10px">
+      <span class="chip b">いいえ → L1から</span>
+      <span class="chip d">はい → L3から</span>
+      <span class="chip c">はい → L4から</span>
+    </div>
+
+    <div class="arrow"></div>
+
+    <!-- L1 -->
+    <article class="node n-l1">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任</div></div>
+        <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">L1</span><span class="tag">⑥ 気づき・声かけ</span></div>
+        <h2>短い声かけで自己修正を促す</h2>
+        <ul class="detail">
+          <li>担当（登校案件A）：担任・メンターが主／HMが生活面で支援</li>
+          <li>担当（寮内案件B〜D等）：HMが主／担任・メンターが学校面で支援</li>
+          <li>起動目安：目安時刻超過・ルール逸脱の<strong>初回〜数回</strong></li>
+          <li>期間：その場〜数日</li>
+          <li>必須：簡易記録／相手側へ共有</li>
+        </ul>
+        <div class="split">
+          <div class="do"><strong>すること</strong>「今日の段取りどうする？」など具体の次の一手</div>
+          <div class="dont"><strong>しないこと</strong>退寮・退学を匂わせる言い方</div>
+        </div>
+        <div class="box" style="margin-top:8px"><strong>見取り（改善したか）</strong>L1の主担当（登校＝担任・メンター／寮内＝HM）。改善→見守り。反復（例：週に複数回）→L2</div>
+      </div>
+    </article>
+    <div class="note">退寮圧力にしない。I do. の入口。登校＝学校側主／寮内＝HM主を取り違えない。</div>
+
+    <div class="arrow"></div>
+    <div class="arrow-label">改善しない・反復</div>
+
+    <!-- L2 -->
+    <article class="node n-l2">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任</div></div>
+        <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">L2</span><span class="tag">⑦ 対話・事実確認</span></div>
+        <h2>学校×寮で「今はL2」と認識を合わせる</h2>
+        <ul class="detail">
+          <li>担当：担任・メンター＋HM（必須のペア）</li>
+          <li>対話の進行：原則は担任・メンター／寮側事実・生活状況はHMが共有</li>
+          <li>保護者連絡（原則・通告ではなく協働依頼）
+            <ul>
+              <li>登校案件：担任・メンター</li>
+              <li>寮内案件：HM／生徒支援部／教頭</li>
+            </ul>
+          </li>
+          <li>起動目安：声かけ後も反復／背景整理が必要</li>
+          <li>期間：1〜2週間程度の対話</li>
+        </ul>
+        <div class="split">
+          <div class="do"><strong>すること</strong>困り感を聴く・事実確認・改善ポイント共有・レベル合意</div>
+          <div class="dont"><strong>しないこと</strong>一人で結論を出す／脅し</div>
+        </div>
+        <div class="box" style="margin-top:8px"><strong>分岐</strong>改善見込みあり→見守り／なし→L3／特別支援枠→運営部へ上げケース会議（必要ならL5寄りスキップ可）</div>
+      </div>
+    </article>
+    <div class="note">レベルが曖昧なら、三者（担任・メンター・HM）で「今L○」を合意してから進む。</div>
+
+    <div class="arrow"></div>
+    <div class="arrow-label">改善見込みなし → L3</div>
+
+    <!-- L3 -->
+    <article class="node n-l3">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任</div></div>
+        <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
+        <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">L3</span><span class="tag">⑧ 改善合意（I do.）</span></div>
+        <h2>本人が主語の計画を書面で合意する</h2>
+        <ul class="detail">
+          <li>方針確認：運営部／運営会議</li>
+          <li>面談・合意書作成：担任・メンターが基本。場合により教頭・副校長が主導または同席</li>
+          <li>関与：本人・保護者・HM（支援内容の合意）</li>
+        </ul>
+        <table class="dense">
+          <tr><th>#</th><th>改善合意書に書くこと</th></tr>
+          <tr><td>1</td><td>対象となる行動・状態（具体）</td></tr>
+          <tr><td>2</td><td>本人が取り組むこと（本人の言葉で）</td></tr>
+          <tr><td>3</td><td>寮・学校が支援すること</td></tr>
+          <tr><td>4</td><td>家庭が担うこと（受診・一時帰宅・緊急時の引取含む）</td></tr>
+          <tr><td>5</td><td>確認方法と期限</td></tr>
+          <tr><td>6</td><td>未達時の次段階（L4へ＝手続きの予告であり脅しではない）</td></tr>
+        </table>
+      </div>
+    </article>
+    <div class="note">どの背景の生徒にも改善計画のチャンスを残す。本人が計画の主語。<br>
+      登校困難Aの当面運用：休み明け直後が厳しすぎる場合、8月末まで見守り＋対話→改善なければL3。見守り中＝担任・メンター＋HM／L3移行判断＝運営部。条文：<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-3-4">3-4</a>／<a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html#art-5-a-4">5-A-4</a>。即時退寮案件としては扱わない。</div>
+
+    <div class="arrow"></div>
+
+    <!-- L4 -->
+    <article class="node n-l4">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任</div></div>
+        <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">L4</span><span class="tag">⑨ 集中支援期間</span></div>
+        <h2>チェック頻度を上げ、中間振り返りを行う</h2>
+        <ul class="detail">
+          <li>日常確認：HM</li>
+          <li>学校側伴走：担任・メンター</li>
+          <li>中間振り返り：担任・メンター＋HM（必要に応じ運営部へ報告）</li>
+          <li>延長の判断：運営部</li>
+          <li>期間目安：2〜4週間＋中間振り返り（延長可）</li>
+          <li>必須：誰が・何時に見るかを合意。見取りは数値だけでなく文脈も見る</li>
+        </ul>
+        <div class="chips">
+          <span class="chip b">明確な改善 → 見守り</span>
+          <span class="chip c">部分改善 → L4延長（運営部承認）</span>
+          <span class="chip g">困難・協働不可 → L5</span>
+        </div>
+        <div class="box" style="margin-top:8px"><strong>結果の見取り</strong>提案：担任・メンター＋HM ／ 確定：運営部（延長／L5）。L4延長時は運営部が承認し、期限・支援内容を担任・メンター＋HMが再合意。</div>
+      </div>
+    </article>
+    <div class="note">遠方生徒は退寮≒退学リスクあり。先延ばしは本人のためにもならない一方、焦って切りすぎない。</div>
+
+    <div class="arrow"></div>
+
+    <!-- L5/L6 -->
+    <article class="node n-l56">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_shidou.png" alt="" /><div class="role">指導部長</div></div>
+        <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
+        <div class="person"><img src="avatars/avatar_kocho.png" alt="" /><div class="role">校長</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="lvl">L5</span><span class="tag">⑩ 退寮検討会議</span><span class="tag">⑪ L6 決定</span></div>
+        <h2>多職種で継続可否を検討し、最終決定へ</h2>
+        <ul class="detail">
+          <li>招集・司会：生徒指導部長 または 教頭</li>
+          <li>検討体：寮運営会議（多職種）</li>
+          <li>必須確認：該当条文・L3/L4の実施有無・経過記録</li>
+          <li>遠方：代替居住・保護者引取・退学リスクを必ず議題化</li>
+          <li>禁止：HM単独／教員単独で退寮相当を確定しない</li>
+        </ul>
+        <div class="outcomes">
+          <div class="outcome o1">
+            <img src="avatars/avatar_hm.png" alt="" /><br/>
+            <strong>条件付き在寮</strong><br/>
+            見守り強化・居室変更等<br/>
+            運用：HM＋担任・メンター<br/>必要ならL4へ戻る
+          </div>
+          <div class="outcome o2">
+            <img src="avatars/avatar_kocho.png" alt="" /><br/>
+            <strong>一時退寮</strong><br/>
+            決定：校長<br/>再入寮条件を明示
+          </div>
+          <div class="outcome o3">
+            <img src="avatars/avatar_kocho.png" alt="" /><br/>
+            <strong>L6 本退寮</strong><br/>
+            決定：校長<br/>説明・通知：教頭／生徒指導部長が調整し実施<br/>記録・フォロー
+          </div>
+        </div>
+        <div class="box" style="margin-top:8px">
+          <strong>再入寮条件の確認・合意</strong>
+          担当：運営部＋本人・保護者／決定：校長。本退寮・一時退寮いずれも退学と自動同一視しない。選択肢の提案・整理は会議体（司会：生徒指導部長または教頭）。
+        </div>
+      </div>
+    </article>
+
+    <div class="merge-note" style="width:100%;margin-top:16px">
+      L5の結論：一時退寮・本退寮（L6）は見守り箱を経由しない（説明・通知と記録は当該段階で行う）。条件付き在寮は見守り強化／必要ならL4へ戻る。
+    </div>
+
+    <div class="watch-merge" aria-label="改善時の合流：見守り">
+      <aside class="timing-callout" aria-label="改善時の合流">
+        <strong>↓ 改善時・改善の見込みありの場合 ↓</strong>
+      </aside>
+      <div class="watch-inbounds">
+        <div class="watch-in l1">
+          <div class="arrow-label">L1 改善</div>
+          <div class="arrow"></div>
+        </div>
+        <div class="watch-in l2">
+          <div class="arrow-label">L2 改善見込みあり</div>
+          <div class="arrow"></div>
+        </div>
+        <div class="watch-in l4">
+          <div class="arrow-label">L4 明確な改善</div>
+          <div class="arrow"></div>
+        </div>
+      </div>
+      <div class="watch-merge-bar"></div>
+      <div class="fork-stem"></div>
+
+      <article class="node n-watch" style="width:100%;margin-top:0">
+        <div class="avatars">
+          <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">担任</div></div>
+          <div class="person"><img src="avatars/avatar_hm.png" alt="" /><div class="role">HM</div></div>
+        </div>
+        <div class="body">
+          <div class="badge-row"><span class="lvl">見守り</span><span class="tag">通常へ</span></div>
+          <h2>見守り継続／通常運用へ戻す</h2>
+          <p class="detail">担当：担任・メンター＋HM。記録を残す。改善後も必要に応じ短期間のフォローを置く。</p>
+          <div class="box" style="margin-top:8px"><strong>合流の意味</strong>L1・L2・L4で改善したときの着地。罰則階段を一段緩めて日常運用へ戻す。本退寮・一時退寮のあとに必ず来る箱ではない。</div>
+        </div>
+      </article>
+    </div>
+
+    <article class="node n-entry record-crosscut">
+      <div class="avatars">
+        <div class="person"><img src="avatars/avatar_tannin.png" alt="" /><div class="role">各担当</div></div>
+        <div class="person"><img src="avatars/avatar_kyoto.png" alt="" /><div class="role">教頭</div></div>
+        <div class="person"><img src="avatars/avatar_unei.png" alt="" /><div class="role">運営部</div></div>
+      </div>
+      <div class="body">
+        <div class="badge-row"><span class="tag">横断・各段階で必須</span></div>
+        <h2>台帳・寮記録に保存する（常時）</h2>
+        <p class="detail">フローの「最後の一手」ではない。①〜⑪・見守りの<strong>各段階で</strong>、その都度残すもの（スタート前の意義でも同旨）。</p>
+        <ul class="detail">
+          <li>各段階の主担当が、その段階の内容を記録する</li>
+          <li>教頭／運営部が統括確認する</li>
+          <li>本人・保護者への説明内容も残す</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="node" style="--accent:#34495E;border-color:#34495E;margin-top:28px">
+      <div class="body" style="padding-top:16px;background:#34495E;color:#fff;border-radius:14px">
+        <h2 style="color:#fff">運用メモ（凡例）</h2>
+        <ul class="detail" style="color:#eaf0f4">
+          <li>実線の矢印＝主経路／注記枠＝現場運用の注意</li>
+          <li>同一軸：生活習慣も医療・特性も別チャートにしない</li>
+          <li>スキップ可：必要なとき L1/L2 を飛ばして L3/L4 へ（運営部が確定）</li>
+          <li>入寮前：本フロー要約を保護者・本人へ説明（受け入れ可能範囲／難しい場合／遠方の備え）</li>
+          <li>根拠：在寮条件・退寮基準（雛形）／2026-07-28会議資料／2026-07-30寮運営会議／台帳事案 e2ded46d</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    版 0.11 ／ アバターは体・顔オレンジのまま、帽子・髪・メガネ等の見分けパーツのみ色分け。<br/>
+    主な条文は <a class="art" href="ダイアログハウス_在寮条件・退寮基準_条文.html">条文参照ページ</a> へリンク。§6は同一ページ内の緊急判定ゲートへジャンプ。ソース：flowchart_annotated.mmd
+  </footer>
+</body>
+</html>
