@@ -32,6 +32,18 @@
     .card h2 { margin: 0 0 6px; font-size: 1rem; }
     .card p, .card li { margin: 0; font-size: 0.84rem; color: var(--ink); }
     .card ul { margin: 6px 0 0; padding-left: 1.2em; }
+    /* 意義カードは暗い背景のため、文字色を明示的に明るくする（.card li の上書き対策） */
+    .card.principle-card,
+    .card.principle-card h2,
+    .card.principle-card p,
+    .card.principle-card li,
+    .card.principle-card strong {
+      color: #ffffff;
+    }
+    .card.principle-card .badge {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
     .badge {
       display: inline-block; background: var(--accent, var(--principle)); color: #fff;
       border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 800; margin-bottom: 6px;
@@ -87,10 +99,10 @@
   </header>
 
   <div class="flow">
-    <div class="card" style="--accent:var(--principle);background:var(--principle);color:#fff;border-color:var(--principle)">
-      <span class="badge" style="background:rgba(255,255,255,.2)">意義</span>
-      <h2 style="color:#fff">罰則ではなく、I do. の伴走の共通言語</h2>
-      <ul class="detail" style="color:#eaf3f6">
+    <div class="card principle-card" style="--accent:var(--principle);background:var(--principle);border-color:var(--principle)">
+      <span class="badge">意義</span>
+      <h2>罰則ではなく、I do. の伴走の共通言語</h2>
+      <ul class="detail">
         <li>声かけ＝「一緒に次の一手を」／退寮脅しにしない</li>
         <li>HM＝家側の支援者。判定・現実の範囲は主に学校側</li>
         <li>生活習慣も医療・特性も<strong>同一の L 軸</strong>。必要ならスキップ可</li>
